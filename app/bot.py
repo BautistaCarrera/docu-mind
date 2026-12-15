@@ -45,6 +45,7 @@ from app.rag.llm import generate_answer, generate_summary
 from app.rag.rate_limit import check_rate_limit, check_rate_limit_user, check_upload_limit_user
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logging.getLogger("httpx").setLevel(logging.WARNING)  # evita loguear el token del bot en las URLs
 logger = logging.getLogger(__name__)
 
 WELCOME = (
